@@ -72,3 +72,18 @@ X-User-Id: 1
 ## Де подивитися повну специфікацію
 
 - `SPEC.md`
+
+## Архітектура
+
+Проєкт побудований на основі лабораторної роботи `vakulenko/architecture-lab4` з використанням **feature-based shape**:
+
+- `org.example.account`
+  - `api`, `api.dto`
+  - `service`, `repository`, `repository.model`
+- `org.example.diary`
+  - `api`, `api.dto`
+  - `service`, `service.exception`
+  - `repository`, `repository.model`
+
+Пакет `diary` — це окремий функціональний модуль для роботи з нотатками. API та бізнес-логіка повністю відповідають вимогам цифрового щоденника.
+

@@ -80,3 +80,8 @@ echo {"title":"Joint test","content":"collab","authors":[1,3],"visibility":"join
 - бізнес-правила (premium/joint/public-limit) дотримуються;
 - контроль доступу працює;
 - помилки повертаються у стандартизованому форматі з правильними HTTP-кодами.
+
+### Архітектура
+
+Проєкт побудований на основі лабораторної роботи `vakulenko/architecture-lab4` з використанням **feature-based shape**: `org.example.account.*` та `org.example.diary.*`. API та бізнес-логіка повністю відповідають вимогам цифрового щоденника.
+
