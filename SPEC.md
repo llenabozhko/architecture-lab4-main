@@ -1,43 +1,43 @@
-## Технічна специфікація: Notes App / "Цифровий щоденник" (REST API)
+## �������� ������������: Notes App / "�������� ��������" (REST API)
 
-### 1) Опис проєкту
+### 1) ����������� �� ��� �������
 
-Цей застосунок є прикладом **промислової архітектури з рознесенням за функціональними блоками**: акаунти користувачів та нотатки.
+������� ���������� ��� **���������� �� ����� �������** ������������: ������� ������ � ��������� �������.
 
-- **Тип застосунку**: REST API (управління через Postman)
-- **База даних**: H2 in-memory (готова для підключення Postrges)
-- **Основні сутності**: `User`, `Note`, `Category`
+- **��� ����������**: REST API (������������ ����� Postman)
+- **����**: H2 in-memory ���� (���� ���������� ��� �����������)
+- **������ �������**: `User`, `Note`, `Category`
 
-### 2) Архітектура (Feature-based shape)
+### 2) ����������� (Feature-based shape, �� � original lab4)
 
-Проєкт побудований на основі лабораторної `vakulenko/architecture-lab4`, де виділено **два функціональних модулі**:
+������� ��������� ����� �������� ���������� ����� `nvakulenko/architecture-lab4`, ��� �����-����� ���������� **�������� ����������**:
 
 - `org.example.account`
   - `api`, `api.dto`
   - `service`, `repository`, `repository.model`
-- `org.example.diary`
+- `org.example.flybooking`
   - `api`, `api.dto`
   - `service`, `service.exception`
   - `repository`, `repository.model`
 
-> Пакет `diary` — це окремий функціональний модуль для роботи з нотатками. API, payload-и, правила повністю відповідають вимогам щоденника.
+> ����� `flybooking` ��������������� ���� �� ��������� ������ ������ ��� �������� ����� ���������. API, payload-�, ������� �� ������������ ����������� ��� �������/��������.
 
-### 3) Ендпоїнти
+### 3) ��������
 
 - Users: `POST /users`, `GET /users`, `GET /users/{id}`
 - Categories: `POST /categories`, `GET /categories`, `PUT /categories/{id}`
 - Notes: `POST /notes`, `GET /notes/{id}`, `PUT /notes/{id}`, `DELETE /notes/{id}`, `GET /notes/search`, `POST /notes/{id}/categories/{categoryId}`
 
-### 4) Бізнес-правила
+### 4) ������-�������
 
-- `joint` нотатки мають створюватися лише premium-користувачами.
-- Усі автори `joint` нотатки мають бути premium.
-- Non-premium користувачі мають ліміт лише 10 `public` нотаток.
-- Нотатки з `private/joint` доступні лише авторам, `public` — усім.
+- `joint` ������� ���� ���������� ���� premium-����������.
+- �� ������ `joint` ������� ����� ���� premium.
+- Non-premium ���������� ���� ���� �������� 10 `public` �������.
+- ������ �� `private/joint` ����� ����� ������, `public` �������� �� ������� ���.
 
-### 5) Формат помилок
+### 5) ������ �������
 
-Стандартна відповідь помилки (`ApiErrorResponse`):
+������ ������� (`ApiErrorResponse`):
 
 ```json
 {
@@ -49,9 +49,9 @@
 }
 ```
 
-### 6) Запуск і тести
+### 6) ������ � ��������
 
-Для локального Maven у Windows:
+��� ���������� Maven � ����� ����� (Windows):
 
 ```powershell
 .\.tools\apache-maven-3.9.6\bin\mvn.cmd clean test

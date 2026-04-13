@@ -1,12 +1,12 @@
 package org.example;
 
-import org.example.diary.repository.model.CategoryEntity;
-import org.example.diary.repository.model.NoteEntity;
-import org.example.diary.repository.model.NoteVisibility;
-import org.example.account.repository.model.UserEntity;
-import org.example.diary.repository.CategoryRepository;
-import org.example.diary.repository.NoteRepository;
-import org.example.account.repository.UserRepository;
+import org.example.notes.repository.model.NoteEntity;
+import org.example.notes.repository.model.NoteVisibility;
+import org.example.notes.repository.NoteRepository;
+import org.example.categories.repository.CategoryRepository;
+import org.example.categories.repository.model.CategoryEntity;
+import org.example.users.repository.model.UserEntity;
+import org.example.users.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
